@@ -1,18 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Swayam Kumar | Portfolio</title>
-<link rel="stylesheet" href="css/style.css"></head>
+<head>
+<meta charset="UTF-8">
+<title>Swayam Kumar | Portfolio</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-<header><nav><h2>Swayam Kumar</h2><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav></header>
 
-<section id="about"><h1>Hi, I'm Swayam Kumar</h1><p>Web Developer | B.Tech CSE Student | RU-26-02601</p><img src="https://via.placeholder.com/200" alt="Swayam Kumar"></section>
-<section id="skills"><h2>Skills</h2><p>HTML, CSS, JavaScript, Python</p></section>
-<section id="projects"><h2>Projects</h2>
-  <div class="project"><h3>Marks Calculator</h3><p>JS based calculator with grade system.</p></div>
-  <div class="project"><h3>Product Showcase</h3><p>Responsive CSS Grid layout.</p></div>
-  <div class="project"><h3>College Fest Page</h3><p>HTML5 semantic page with gallery & media.</p></div>
+<header>
+  <nav>
+    <h2 class="logo">Swayam<span>.</span></h2>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section id="about" class="hero">
+  <img src="https://i.pravatar.cc/180?img=12" alt="Swayam Kumar">
+  <h1>Hi, I'm <span>Swayam Kumar</span></h1>
+  <p>Web Developer | B.Tech CSE Student | RU-26-02601</p>
+  <p class="tagline">I build clean, fast and beautiful websites.</p>
+  <a href="#projects" class="btn">View My Work</a>
 </section>
-<section id="contact"><h2>Contact</h2><p>Email: swayam.kumar@rungta.org</p><p>GitHub: <a href="https://github.com/kumarswayam303-debug" target="_blank">kumarswayam303-debug</a></p><button id="msgBtn">Say Hello</button><p id="msg"></p></section>
+
+<section id="skills">
+  <h2>My Skills</h2>
+  <div class="skill-box">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Git & GitHub</span>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="projects">
+    <div class="project"><h3>🎯 Marks Calculator</h3><p>JS based calculator with total, percentage & grade system.</p></div>
+    <div class="project"><h3>🛍️ Product Showcase</h3><p>Responsive CSS Grid layout with hover effect & Sale badge.</p></div>
+    <div class="project"><h3>🎪 College Fest Page</h3><p>HTML5 semantic page with gallery, audio & video.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>Email: swayam.kumar@rungta.org</p>
+  <p>GitHub: <a href="https://github.com/kumarswayam303-debug" target="_blank">kumarswayam303-debug</a></p>
+  <button id="msgBtn">Say Hello 👋</button>
+  <p id="msg"></p>
+</section>
+
+<footer><p>&copy; 2026 Swayam Kumar</p></footer>
+
 <script src="js/script.js"></script>
 </body>
 </html>
