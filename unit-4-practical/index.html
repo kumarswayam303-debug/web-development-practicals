@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Student Marks Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .subjects-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        #calculateBtn {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        #calculateBtn:hover {
+            background-color: #1d4ed8;
+        }
+
+        #resetBtn {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        #resetBtn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .error-box {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+        }
+
+        .result-box h2 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .result-box p {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        @media (max-width: 480px) {
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="calculator-card">
+        <h1>Student Marks Calculator</h1>
+        <p class="subtitle">Enter student name and marks (0 to 100) for five subjects</p>
+
+        <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g., Aryan Raj">
+        </div>
+
+        <div class="subjects-grid">
+            <div class="form-group">
+                <label for="sub1">HTML &amp; CSS</label>
+                <input type="number" id="sub1" min="0" max="100" placeholder="0 - 100">
+            </div>
+            <div class="form-group">
+                <label for="sub2">JavaScript</label>
+                <input type="number" id="sub2" min="0" max="100" placeholder="0 - 100">
+            </div>
+            <div class="form-group">
+                <label for="sub3">Python Programming</label>
+                <input type="number" id="sub3" min="0" max="100" placeholder="0 - 100">
+            </div>
+            <div class="form-group">
+                <label for="sub4">Digital Logic</label>
+                <input type="number" id="sub4" min="0" max="100" placeholder="0 - 100">
+            </div>
+            <div class="form-group full-width">
+                <label for="sub5">Mathematics</label>
+                <input type="number" id="sub5" min="0" max="100" placeholder="0 - 100">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" id="calculateBtn">Calculate</button>
+            <button type="button" id="resetBtn">Reset</button>
+        </div>
+
+        <div id="errorBox" class="error-box"></div>
+
+        <section id="resultBox" class="result-box">
+            <h2>Student Result Summary</h2>
+            <p><strong>Student Name:</strong> <span id="outName"></span></p>
+            <p><strong>Total Marks:</strong> <span id="outTotal"></span> / 500</p>
+            <p><strong>Percentage:</strong> <span id="outPercentage"></span>%</p>
+            <p><strong>Grade:</strong> <span id="outGrade" class="grade-badge"></span></p>
+            <p><strong>Status:</strong> <span id="outStatus"></span></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
